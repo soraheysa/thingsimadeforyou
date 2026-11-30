@@ -5,7 +5,7 @@ window.TT_CONFIG = {
   // The Thì thầm backend: Apps Script web app URL (ends in /exec). See backend/Code.gs.
   // Sign-in still goes through the Hai nửa backend (AUTH_API_URL in ../shared/config.js).
   // While empty (and not in preview mode), the page says it is still being connected.
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbwO3TAhAG1tfofpXRI8-m1LsE66QWlHHZ_JnzQURAszw-C_aOV-kUJxdk5NOTnk7EQy/exec',
 
   MAX_SECONDS: 180,        // one voice note is at most 3 minutes; recording stops by itself
   WARN_SECONDS: 165,       // the timer turns orange from here
