@@ -691,7 +691,6 @@
 
   /* ───────── Wiring ───────── */
   function wire() {
-    $('#sub').textContent = `Giọng nói gửi cho ${selfOf(other())}`;
     $('#btn-mic').addEventListener('click', startRec);
     $('#btn-rec-stop').addEventListener('click', () => stopRec(true));
     $('#btn-rec-cancel').addEventListener('click', () => stopRec(false));
