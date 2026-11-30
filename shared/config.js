@@ -46,10 +46,9 @@ window.SHARED_CONFIG = {
   //  status  → 'building' (Đang build) or 'idea' (Mới là ý tưởng): listed but not clickable.
   //  hiddenUntilOpen → not listed at all until opensAt (instead of a locked row with a countdown),
   //                    except for EARLY_ACCESS_SIDES.
+  //  done    → a finished game: faded row with this text as a small stamp, still tappable.
   THINGS: [
     { path: 'hai-nua/', title: 'Hai nửa', text: 'Nhật ký tâm trạng của hai đứa mình, mỗi ngày một quẻ.' },
-    { path: 'qua-giang-sinh/', title: 'Đoán quà Giáng sinh', text: 'Mỗi ngày một lượt đoán món quà anh chuẩn bị cho em.',
-      opensAt: '2026-11-02T00:00:00+01:00' },   // 00:00 Monday 2 Nov in Germany = 06:00 in Vietnam
     // Countdown for the heart (not a page of its own): disappears at launch, when the heart card appears above.
     { path: 'nho/', title: 'Anh nhớ em', opensAt: NHO_OPENS_AT, hideWhenOpen: true,
       teaser: { title: 'Tính năng mới sắp được ra mắt', countdown: 'Còn {time} nữa nhé' } },
@@ -58,7 +57,7 @@ window.SHARED_CONFIG = {
       opensAt: '2026-11-19T00:00:00+07:00',     // 00:00 19 Nov in Vietnam = 18:00 18 Nov in Germany
       teaser: { title: 'Trò này sẽ được ra mắt sớm thôi nhé', status: 'Coming soon on my birthday' } },
     { path: 'thi-tham/', title: 'Thì thầm',
-      text: 'Gửi cho nhau giọng nói, mỗi lời dài tới 3 phút, nghe lại lúc nào cũng được.',
+      text: 'Để lại lời cho nhau, để những gì mình nói không bay mất.',
       opensAt: '2026-12-01T00:00:00+01:00',     // 00:00 1 Dec in Germany = 06:00 1 Dec in Vietnam
       hiddenUntilOpen: true },                  // until then only EARLY_ACCESS_SIDES (Luân) see it
     { path: 'dieu-uoc-cho-nhau/', title: 'Điều ước cho nhau',
@@ -68,6 +67,10 @@ window.SHARED_CONFIG = {
     // The letters. Not listed for Thư until she lands (hiddenUntilOpen); EARLY_ACCESS_SIDES see it before, to check it.
     { path: 'thu-gui-em/', title: 'Những bức Thư anh gửi đến em', text: 'Nơi cất những lá thư anh viết cho em.',
       opensAt: RETURN_AT, hiddenUntilOpen: true },
+    // Finished games sit at the bottom, faded, with a stamp (done). Still tappable, to look back.
+    { path: 'qua-giang-sinh/', title: 'Đoán quà Giáng sinh', text: 'Chờ em về nhận quà nhé',
+      opensAt: '2026-11-02T00:00:00+01:00',     // 00:00 Monday 2 Nov in Germany = 06:00 in Vietnam
+      done: 'Đã đoán trúng' },
   ],
 
   // Countdown to Thư's landing (shared/venha.js), right below the Nhớ card on the home page.
