@@ -42,7 +42,7 @@ self.addEventListener('push', event => {
     tag: d.tag || 'our-story',
     renotify: true,
     vibrate: [90, 60, 90],
-    data: { url: d.url || scope },
+    data: { url: new URL(d.url || '', scope).href },   // e.g. 'thi-tham/' opens that page
   });
   // Open pages refresh their counters straight away.
   const tell = self.clients.matchAll({ type: 'window', includeUncontrolled: true })
@@ -56,7 +56,10 @@ self.addEventListener('notificationclick', event => {
   const url = (event.notification.data && event.notification.data.url) || scope;
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const open = list.find(c => c.url.startsWith(scope) && 'focus' in c);
-    return open ? open.focus() : self.clients.openWindow(url);
+    if (!open) return self.clients.openWindow(url);
+    // Already open on another page: take it to the page the notification is about.
+    const go = url !== scope && open.url !== url && 'navigate' in open ? open.navigate(url).catch(() => open) : Promise.resolve(open);
+    return go.then(c => (c || open).focus());
   }));
 });
 

@@ -57,6 +57,10 @@ window.SHARED_CONFIG = {
       text: 'Thế giới của riêng hai đứa mình, nơi mà những khoảnh khắc chỉ mình muốn cho nhau xem.',
       opensAt: '2026-11-19T00:00:00+07:00',     // 00:00 19 Nov in Vietnam = 18:00 18 Nov in Germany
       teaser: { title: 'Trò này sẽ được ra mắt sớm thôi nhé', status: 'Coming soon on my birthday' } },
+    { path: 'thi-tham/', title: 'Thì thầm',
+      text: 'Gửi cho nhau giọng nói, mỗi lời dài tới 3 phút, nghe lại lúc nào cũng được.',
+      opensAt: '2026-12-01T00:00:00+01:00',     // 00:00 1 Dec in Germany = 06:00 1 Dec in Vietnam
+      hiddenUntilOpen: true },                  // until then only EARLY_ACCESS_SIDES (Luân) see it
     { path: 'dieu-uoc-cho-nhau/', title: 'Điều ước cho nhau',
       text: 'Thả vào hũ những điều mình ước, rồi mỗi ngày bốc một điều ước của nhau.',
       opensAt: '2026-12-26T00:00:00+01:00',     // after Christmas, Thư's time: 00:00 26 Dec in Germany = 06:00 in Vietnam
