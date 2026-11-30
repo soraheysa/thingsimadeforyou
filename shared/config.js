@@ -59,7 +59,7 @@ window.SHARED_CONFIG = {
       teaser: { title: 'Trò này sẽ được ra mắt sớm thôi nhé', status: 'Coming soon on my birthday' } },
     { path: 'thi-tham/', title: 'Thì thầm',
       text: 'Gửi cho nhau giọng nói, mỗi lời dài tới 3 phút, nghe lại lúc nào cũng được.',
-      opensAt: '2027-01-01T00:00:00+07:00',     // placeholder launch: set the real moment, or delete this line to open it for Thư now
+      opensAt: '2026-12-01T00:00:00+01:00',     // 00:00 1 Dec in Germany = 06:00 1 Dec in Vietnam
       hiddenUntilOpen: true },                  // until then only EARLY_ACCESS_SIDES (Luân) see it
     { path: 'dieu-uoc-cho-nhau/', title: 'Điều ước cho nhau',
       text: 'Thả vào hũ những điều mình ước, rồi mỗi ngày bốc một điều ước của nhau.',
