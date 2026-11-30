@@ -101,6 +101,8 @@
     if (MOCK) { toast(`Đã gửi. ${cap(selfOf(other()))} sẽ nhận được thông báo.`); return; }
     const url = S.NHO && S.NHO.API_URL;
     if (!url) return;
+    // Before launch (early access), test notes stay quiet: the other phone gets no notification.
+    if (A.opensIn(A.thing('thi-tham/'))) { toast('Đã gửi. Thì thầm chưa ra mắt nên chưa báo cho ' + selfOf(other()) + '.'); return; }
     try {
       const res = await fetch(url, {
         method: 'POST',
