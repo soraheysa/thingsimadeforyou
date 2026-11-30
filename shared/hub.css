@@ -128,6 +128,13 @@ input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb
 .thing-locked { display: block; padding: 16px 4px; }
 .thing-locked .thing-title { color: var(--muted); }
 .thing-status { display: block; margin-top: 6px; font-size: .9rem; font-weight: 600; color: var(--shared); font-variant-numeric: tabular-nums; }
+/* A finished game: faded, with a small tilted stamp. Still a link. */
+.thing-done .thing-title, .thing-done .thing-text { color: var(--muted); opacity: .8; }
+.thing-stamp {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 2px 9px;
+  border: 1.5px solid #C2377F; border-radius: 6px; color: #C2377F;
+  font-size: .8rem; font-weight: 700; letter-spacing: .01em; transform: rotate(-3deg); transform-origin: left center;
+}
 
 .letter { font-family: var(--font-hand); font-size: 1.4rem; line-height: 1.38; margin-bottom: 24px; }
 
