@@ -304,6 +304,30 @@ const ACTIONS = {
     return { ok: true };
   },
 
+  /**
+   * Thì thầm: the caller just sent a voice note (thi-tham/backend/Code.gs saved it). Tell the other phone,
+   * except while that person sleeps: then nothing buzzes, and the note waits in Thì thầm as "Mới".
+   */
+  ttNotify(req, me) {
+    const to = other_(me.side);
+    const now = new Date();
+    const toTz = tzOf_(to, people_());
+    const cache = CacheService.getScriptCache();
+    const key = 'tt_gap_' + me.side;
+    if (cache.get(key)) return { ok: true, pushed: 0, throttled: true };   // one buzz per 15 s, however many are sent
+    cache.put(key, '1', 15);
+    if (asleep_(to, toTz, now)) return { ok: true, pushed: 0, silenced: true };
+    const ms = Math.max(0, Math.min(185000, Number(req.durationMs) || 0));
+    const len = Math.floor(ms / 60000) + ':' + ('0' + Math.round(ms % 60000 / 1000)).slice(-2);
+    const pushed = push_(to, {
+      title: `${cap_(NH.PRONOUN[me.side])} gửi ${NH.PRONOUN[to]} một lời thì thầm 🎙️`,
+      body: (ms ? len + ' · ' : '') + 'Chạm để nghe',
+      tag: 'thi-tham',
+      url: 'thi-tham/',
+    }, Math.min(NH.TTL_MAX_S, secondsUntilSleep_(to, toTz, now)));
+    return { ok: true, pushed, silenced: false };
+  },
+
   /** A test notification to the caller's own devices (ignores sleep time). */
   pushTest(req, me) {
     const n = push_(me.side, { title: 'Thử thông báo 🔔', body: 'Máy này đã nhận được thông báo của Our Story.', tag: 'nho-test' }, 600);
@@ -906,7 +930,7 @@ function push_(side, note, ttlSeconds) {
     headers: { Authorization: 'Bearer ' + access },
     payload: JSON.stringify({ message: {
       token: t.token,
-      data: { kind: 'nho', title: note.title, body: note.body, tag: note.tag || 'nho' },
+      data: { kind: note.tag || 'nho', title: note.title, body: note.body, tag: note.tag || 'nho', url: note.url || '' },
       webpush: { headers: { Urgency: 'high', TTL: String(Math.max(60, Math.round(ttlSeconds || 3600))) } },
     } }),
   }));
