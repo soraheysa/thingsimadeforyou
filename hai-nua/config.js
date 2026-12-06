@@ -25,7 +25,7 @@ window.APP_CONFIG = {
     { key: 'loved',    emoji: '🥰', label: 'Được thương',  bg: '#F7A1C4', ink: '#3D0F24', soft: '#FBC6DB' },
     { key: 'cuddly',   emoji: '🧸', label: 'Muốn được ôm', bg: '#D9A27A', ink: '#3A1E0B', soft: '#E8C3A6' },
     { key: 'desire',   emoji: '🔥', label: 'Thèm {them}',  bg: '#A8104A', ink: '#FFF0F6', soft: '#BF2E66' },
-    { key: 'horny',    emoji: '😈', label: 'Nứng',         bg: '#4A0B3E', ink: '#FFE3F4', soft: '#661C57' },
+    { key: 'horny',    emoji: '💦', label: 'Nứng dân',     bg: '#4A0B3E', ink: '#FFE3F4', soft: '#661C57' },
     { key: 'missing',  emoji: '🌙', label: 'Nhớ {them}',   bg: '#2E3A73', ink: '#EEF0FF', soft: '#45518C' },
     // Nhẹ nhàng
     { key: 'dreamy',   emoji: '🔮', label: 'Mơ màng',      bg: '#B79CED', ink: '#24104A', soft: '#CDBBF3' },
