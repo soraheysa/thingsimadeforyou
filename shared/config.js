@@ -62,7 +62,7 @@ window.SHARED_CONFIG = {
       hiddenUntilOpen: true },                  // until then only EARLY_ACCESS_SIDES (Luân) see it
     { path: 'dieu-uoc-cho-nhau/', title: 'Điều ước cho nhau',
       text: 'Thả vào hũ những điều mình ước, rồi mỗi ngày bốc một điều ước của nhau.',
-      opensAt: '2026-12-26T00:00:00+01:00',     // after Christmas, Thư's time: 00:00 26 Dec in Germany = 06:00 in Vietnam
+      opensAt: '2026-12-24T00:00:00+01:00',     // Christmas Eve, Thư's time: 00:00 24 Dec in Germany = 06:00 in Vietnam
       teaser: { title: 'Lại thêm một trò nữa cho anh và em chơi với nhau', countdown: 'Coming soon in {time}' } },
     // The letters. Not listed for Thư until she lands (hiddenUntilOpen); EARLY_ACCESS_SIDES see it before, to check it.
     { path: 'thu-gui-em/', title: 'Những bức Thư anh gửi đến em', text: 'Nơi cất những lá thư anh viết cho em.',
