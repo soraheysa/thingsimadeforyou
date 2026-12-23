@@ -124,6 +124,12 @@ input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb
 }
 .things a:hover .thing-title { text-decoration: underline; text-underline-offset: 3px; }
 .thing-title { display: block; font-weight: 700; font-size: 1.12rem; }
+.thing-badge {
+  display: inline-block; min-width: 22px; height: 22px; margin-left: 8px; padding: 0 6px;
+  border-radius: 999px; background: var(--thread); color: #fff;
+  font-size: .78rem; font-weight: 700; line-height: 22px; text-align: center; vertical-align: 2px;
+  font-variant-numeric: tabular-nums;
+}
 .thing-text { display: block; color: var(--muted); font-size: .95rem; }
 .thing-locked { display: block; padding: 16px 4px; }
 .thing-locked .thing-title { color: var(--muted); }

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF4EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Our Story">
+  <script src="../shared/pwa.js"></script>
+  <title>Hẹn nhau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="preview-banner" id="preview-banner" hidden>Chế độ xem thử với dữ liệu giả. Không có gì được gửi lên mạng.</p>
+
+  <header class="bar">
+    <a class="back" href="../" aria-label="Về trang chính">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <h1 class="title">Hẹn nhau</h1>
+  </header>
+
+  <main class="plans" id="plans">
+    <p class="empty">Đang mở những buổi hẹn…</p>
+  </main>
+
+  <footer class="dock"><button class="btn" id="btn-new" type="button" disabled>Rủ một việc</button></footer>
+
+  <dialog class="sheet" id="dlg-new" aria-labelledby="new-title">
+    <div class="sheet-head">
+      <h2 id="new-title">Rủ một việc</h2>
+      <button class="link" id="btn-close" type="button">Đóng</button>
+    </div>
+    <form id="form-plan" novalidate>
+      <label for="plan-title">Làm gì</label>
+      <input id="plan-title" maxlength="80" required placeholder="Nấu cùng một món qua video call">
+      <label for="plan-when" id="plan-when-label">Khi nào</label>
+      <input id="plan-when" type="datetime-local" required>
+      <p class="hint" id="plan-when-other"></p>
+      <label for="plan-duration">Bao lâu</label>
+      <select id="plan-duration">
+        <option value="30">30 phút</option>
+        <option value="60" selected>1 tiếng</option>
+        <option value="120">2 tiếng</option>
+        <option value="180">3 tiếng</option>
+        <option value="240">4 tiếng</option>
+        <option value="1440">Cả ngày</option>
+      </select>
+      <label for="plan-place">Ở đâu</label>
+      <input id="plan-place" maxlength="120" placeholder="Video call, quán cà phê, võ đường">
+      <label for="plan-note">Ghi chú</label>
+      <textarea id="plan-note" rows="2" maxlength="280"></textarea>
+      <p class="form-error" id="plan-error" role="alert"></p>
+      <button class="btn" type="submit">Gửi lời rủ</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/mock.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/hen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -100,7 +100,6 @@
   const mePerson = () => state.people.find(p => p.isMe) || state.people[0];
   const NOBODY = { name: 'người ấy', side: '', isMe: false, pronoun: '', timezone: 'UTC' };
   const otherPerson = () => state.people.find(p => !p.isMe) || NOBODY;
-  const personBySide = side => state.people.find(p => p.side === side) || otherPerson();
   const you = () => pronounOf(mePerson());
 
   // How the other person is called in sentences on this screen (CALL_NAMES in config.js), e.g. "gà con".
@@ -296,14 +295,6 @@
       updateCounter();
       if (keep.focused) { t.focus(); t.setSelectionRange(keep.start, keep.end); }
     }
-
-    const waiting = s.plans.filter(p => p.status === 'proposed' && !p.mine).length;
-    const badge = $('#plans-badge');
-    badge.hidden = !waiting;
-    badge.textContent = waiting;
-    badge.setAttribute('aria-label', `${waiting} lời rủ đang chờ ${you()} trả lời`);
-    $('#plan-when-label').textContent = `Khi nào (giờ của ${you()})`;
-    if ($('#dlg-plans').open) renderPlans();
   }
 
   function updateClocks() {
@@ -363,94 +354,6 @@
       share ? `Đã cho ${callName(otherPerson())} xem quẻ hôm nay.` : `Đã giữ quẻ hôm nay cho riêng ${you()}.`);
   }
 
-  /* ───────── Plans ───────── */
-  function renderPlans() {
-    const me = mePerson();
-    const other = otherPerson();
-    const youWord = you();
-    const list = $('#plan-list');
-    if (!state.plans.length) {
-      list.innerHTML = `<li class="plan-empty">Chưa có hẹn nào. Rủ nhau một việc nhỏ ở bên dưới nhé.</li>`;
-      return;
-    }
-    list.innerHTML = state.plans.map(p => {
-      const start = new Date(p.startISO);
-      const creator = personBySide(p.createdBySide);
-      let status;
-      if (p.status === 'proposed') status = p.mine ? `Đang chờ ${esc(callName(other))} trả lời` : `${esc(CallName(creator))} rủ ${esc(youWord)}`;
-      else if (p.status === 'accepted') status = p.mine ? `${esc(CallName(other))} đồng ý rồi` : `${esc(cap(youWord))} đã đồng ý`;
-      else status = p.mine ? `${esc(CallName(other))} bận mất rồi` : `${esc(cap(youWord))} đã từ chối`;
-      const actions = !p.mine && p.status === 'proposed'
-        ? `<button type="button" class="btn btn-ink btn-sm" data-plan="${esc(p.id)}" data-answer="accepted">Đồng ý</button>
-           <button type="button" class="btn btn-ghost btn-sm" data-plan="${esc(p.id)}" data-answer="declined">Từ chối</button>`
-        : p.mine ? `<button type="button" class="link" data-cancel="${esc(p.id)}">Huỷ hẹn</button>` : '';
-      return `
-        <li class="plan" data-status="${esc(p.status)}">
-          <p class="plan-title">${esc(p.title)}</p>
-          <p class="plan-when">${timeIn(start, me.timezone)}, ${dateIn(start, me.timezone)} (giờ của ${esc(youWord)})</p>
-          <p class="plan-when-other">${timeIn(start, other.timezone)}, ${dateIn(start, other.timezone)} ở chỗ ${esc(callName(other))}</p>
-          ${p.place ? `<p class="plan-place">${esc(p.place)}</p>` : ''}
-          ${p.note ? `<p class="plan-note">${esc(p.note)}</p>` : ''}
-          <div class="plan-foot"><span class="plan-status">${status}</span><span class="plan-actions">${actions}</span></div>
-        </li>`;
-    }).join('');
-  }
-
-  function updatePlanHint() {
-    const v = $('#plan-when').value;
-    const hint = $('#plan-when-other');
-    if (!v || !state) { hint.textContent = ''; return; }
-    const d = new Date(v);
-    if (isNaN(d)) { hint.textContent = ''; return; }
-    const o = otherPerson();
-    hint.textContent = `Lúc đó là ${timeIn(d, o.timezone)}, ${dateIn(d, o.timezone)} ở chỗ ${callName(o)}.`;
-  }
-
-  function openPlans() {
-    renderPlans();
-    const now = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
-    $('#plan-when').min = now.toISOString().slice(0, 16);
-    $('#plan-error').textContent = '';
-    updatePlanHint();
-    $('#dlg-plans').showModal();
-  }
-
-  async function submitPlan(e) {
-    e.preventDefault();
-    const title = $('#plan-title').value.trim();
-    const when = $('#plan-when').value;
-    const errEl = $('#plan-error');
-    if (!title) { errEl.textContent = 'Đặt tên cho buổi hẹn nhé.'; return; }
-    if (!when) { errEl.textContent = 'Chọn ngày và giờ.'; return; }
-    const btn = $('#form-plan button[type=submit]');
-    btn.disabled = true;
-    saving++;
-    const r = await api('createPlan', {
-      title, startISO: new Date(when).toISOString(),
-      durationMin: Number($('#plan-duration').value),
-      place: $('#plan-place').value.trim(), note: $('#plan-note').value.trim(),
-    });
-    saving--;
-    btn.disabled = false;
-    if (!r.ok) { errEl.textContent = errText(r); return; }
-    errEl.textContent = '';
-    $('#form-plan').reset();
-    updatePlanHint();
-    render(r.state);
-    renderPlans();
-    toast(`Đã gửi lời rủ. ${CallName(otherPerson())} sẽ thấy ở đây.`);
-  }
-
-  async function planAction(action, payload, okMsg) {
-    saving++;
-    const r = await api(action, payload);
-    saving--;
-    if (!r.ok) { toast(errText(r)); return; }
-    render(r.state);
-    renderPlans();
-    toast(okMsg);
-  }
-
   /* ───────── History ───────── */
   async function openHistory() {
     const list = $('#history-list');
@@ -479,11 +382,8 @@
   /* ───────── Events ───────── */
   function bind() {
 
-    $('#btn-plans').addEventListener('click', openPlans);
     $('#btn-history').addEventListener('click', openHistory);
     $('#btn-signout').addEventListener('click', () => window.Auth.signOut());
-    $('#form-plan').addEventListener('submit', submitPlan);
-    $('#plan-when').addEventListener('input', updatePlanHint);
 
     $$('dialog [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
     $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
@@ -509,17 +409,6 @@
         return;
       }
 
-      const ans = e.target.closest('[data-answer]');
-      if (ans) {
-        const yes = ans.dataset.answer === 'accepted';
-        planAction('respondPlan', { id: ans.dataset.plan, response: ans.dataset.answer },
-          yes ? 'Đã đồng ý. Hẹn rồi nhé!' : 'Đã từ chối.');
-        return;
-      }
-      const cancel = e.target.closest('[data-cancel]');
-      if (cancel && confirm('Huỷ buổi hẹn này cho cả hai?')) {
-        planAction('cancelPlan', { id: cancel.dataset.cancel }, 'Đã huỷ hẹn.');
-      }
     });
 
     document.addEventListener('input', e => {

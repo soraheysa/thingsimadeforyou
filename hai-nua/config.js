@@ -45,7 +45,7 @@ window.APP_CONFIG = {
 
   // Colours of each half before a mood is picked today.
   // Left (Luân): pink with purple ink. Right (Thư): orange with purple ink.
-  // Purple, the colour you share, marks everything shared (the joint slip, the plans badge).
+  // Purple, the colour you share, marks everything shared (the joint slip).
   NO_MOOD: {
     left:  { bg: '#FF9DD1', ink: '#3A1A47', soft: '#FFC6E5' },
     right: { bg: '#E07306', ink: '#160719', soft: '#F09A47' },

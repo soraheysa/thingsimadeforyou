@@ -1,0 +1,123 @@
+/* Hẹn nhau — mobile first. Same family as Thì thầm: cream page, pink for Luân (left), orange for Thư (right). */
+
+:root {
+  --ink: #2A1F2D;
+  --muted: #6E6475;
+  --thread: #C8102E;
+  --shared: #6A3FA0;
+  --paper: #FFFDF9;
+  --line: #ECE4EF;
+  --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  font: 16px/1.5 var(--font-ui); color: var(--ink);
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(255, 157, 209, .28), transparent 60%),
+    radial-gradient(120% 60% at 100% 0%, rgba(224, 115, 6, .16), transparent 60%),
+    #FFF4EC;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--thread); outline-offset: 2px; }
+
+.preview-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 31px; padding: 6px 12px;
+  font-size: 12.5px; line-height: 19px; text-align: center; color: #4A3B00; background: #FFF3C4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bar {
+  position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: 10px;
+  padding: calc(var(--safe-t) + 10px) 14px 10px;
+  background: rgba(255, 244, 236, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(42, 31, 45, .06);
+}
+.is-preview .bar { top: 31px; margin-top: 31px; }
+.back {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px rgba(42, 31, 45, .12);
+}
+.title { font-family: var(--font-hand); font-weight: 400; font-size: 30px; line-height: 1; }
+
+.plans { width: min(100%, 36rem); margin: 0 auto; padding: 20px 14px calc(var(--safe-b) + 110px); }
+.empty { margin: 22vh auto 0; max-width: 30ch; text-align: center; color: var(--muted); }
+.empty b { display: block; font-family: var(--font-hand); font-weight: 400; font-size: 26px; color: var(--ink); }
+.group + .group { margin-top: 28px; }
+.group h2 { margin: 0 4px 10px; font-size: 1rem; font-weight: 700; }
+.group ul { display: grid; gap: 10px; }
+
+.plan {
+  --who: #FF9DD1;
+  padding: 14px 16px 16px; border-radius: 16px; border-top: 4px solid var(--who); background: var(--paper);
+  box-shadow: 0 1px 0 rgba(42, 31, 45, .05), 0 10px 22px -18px rgba(42, 31, 45, .5);
+  overflow-wrap: anywhere;
+}
+.plan[data-by="right"] { --who: #E07306; }
+.plan-status { font-size: .86rem; font-weight: 600; color: var(--shared); }
+.plan[data-status="accepted"] .plan-status { color: #1F6B3A; }
+.plan[data-status="declined"] .plan-status { color: #8A3B47; }
+.plan-title { margin: 2px 0 6px; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.plan[data-status="declined"] .plan-title { text-decoration: line-through; }
+.plan-when { font-weight: 500; }
+.plan-sub { font-size: .93rem; color: var(--muted); }
+.plan-note { margin-top: 8px; font-family: var(--font-hand); font-size: 1.25rem; line-height: 1.3; }
+.plan-actions { display: flex; gap: 10px; margin-top: 14px; }
+.plan-actions .btn { flex: 1; }
+.is-past .plan { box-shadow: none; background: rgba(255, 253, 249, .6); border-top-color: var(--line); }
+.is-past .plan-title { font-weight: 600; color: var(--muted); }
+
+.btn {
+  min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px;
+  background: var(--thread); color: #fff; font-weight: 600; transition: transform .12s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .55; cursor: progress; }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.dock {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 24px 14px calc(var(--safe-b) + 16px);
+  display: flex; justify-content: center; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 244, 236, 0), #FFF4EC 45%);
+}
+.dock .btn { width: min(100%, 34rem); min-height: 52px; pointer-events: auto; }
+
+.sheet {
+  width: 100%; max-width: 36rem; max-height: 90dvh; margin: auto auto 0; padding: 22px 20px calc(var(--safe-b) + 22px);
+  border: 0; border-radius: 20px 20px 0 0; background: var(--paper); color: var(--ink);
+}
+.sheet::backdrop { background: rgba(42, 31, 45, .42); }
+.sheet[open] { animation: rise .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.sheet-head h2 { font-size: 1.4rem; font-weight: 700; }
+label { display: block; margin: 14px 0 6px; font-size: .92rem; font-weight: 600; }
+input, select, textarea {
+  display: block; width: 100%; min-width: 0; min-height: 46px; padding: 10px 13px;
+  border: 1.5px solid #D6CEDC; border-radius: 10px; background: #fff; font-size: 1rem;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(42, 31, 45, .12); }
+.hint { margin-top: 6px; font-size: .9rem; color: var(--muted); }
+.form-error { min-height: 1.4em; margin: 8px 0; font-size: .92rem; font-weight: 500; color: #A3122A; }
+#form-plan .btn { width: 100%; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--safe-b) + 90px); transform: translate(-50%, 20px); z-index: 50;
+  width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 22px;
+  background: var(--ink); color: #fff; font-size: .93rem; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 700px) { .sheet { margin: auto; border-radius: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

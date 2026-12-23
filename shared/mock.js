@@ -4,7 +4,7 @@
  * In preview mode any code is accepted, so the real code never appears in this public file.
  */
 (function () {
-  const KEY = 'hn_mock_db_v2';
+  const KEY = 'hn_mock_db_v3';
   const USERS = [
     { email: 'luan@demo', name: 'Luân', side: 'left', pronoun: 'anh', timezone: 'Asia/Ho_Chi_Minh', city: 'Sài Gòn',
       weather: { tempC: 32, feelsC: 38, code: 2, isDay: true, humidity: 70, windKmh: 10 } },
@@ -49,6 +49,9 @@
     db.entries.push({ dayKey: yKey, email: 'luan@demo', mood: 'excited', note: 'Tự hào về em.' });
     const sat = new Date(); sat.setDate(sat.getDate() + ((6 - sat.getDay() + 7) % 7 || 7)); sat.setHours(20, 0, 0, 0);
     db.plans.push({ id: 'p1', createdBy: 'luan@demo', title: 'Xem phim cùng nhau qua video call', startISO: sat.toISOString(), durationMin: 150, place: 'Google Meet', note: 'Lần này em chọn phim nhé.', status: 'proposed' });
+    const sun = new Date(sat.getTime() + 15 * 3600e3);
+    db.plans.push({ id: 'p2', createdBy: 'thu@demo', title: 'Nấu phở cùng nhau', startISO: sun.toISOString(), durationMin: 120, place: 'Video call', note: 'Anh mua sẵn quế với hồi nha.', status: 'proposed' });
+    db.plans.push({ id: 'p3', createdBy: 'thu@demo', title: 'Gọi điện trước khi ngủ', startISO: new Date(sun.getTime() + 86400e3).toISOString(), durationMin: 60, place: '', note: '', status: 'proposed' });
     save(db);
     return db;
   }

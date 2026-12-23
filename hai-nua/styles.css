@@ -169,18 +169,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
   cursor: pointer;
 }
 .chip-btn:hover { background: rgba(42, 31, 45, .07); }
-.badge {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px; height: 20px;
-  margin-left: 6px;
-  padding: 0 6px;
-  border-radius: 10px;
-  background: var(--shared);
-  color: #fff;
-  font-size: .75rem;
-}
-
 /* ───────── Halves ───────── */
 
 .halves {
@@ -449,23 +437,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .sheet-head h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .sheet h3 { font-size: 1.1rem; font-weight: 700; margin-top: 26px; }
 
-.plan-list { list-style: none; margin: 0; padding: 0; }
-.plan { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.plan-title { font-weight: 700; font-size: 1.1rem; }
-.plan-when { margin-top: 4px; }
-.plan-when-other, .plan-place { color: var(--muted); font-size: .93rem; }
-.plan-note { margin-top: 6px; font-family: var(--font-hand); font-size: 1.2rem; }
-.plan-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-.plan-status { font-weight: 600; font-size: .9rem; }
-.plan[data-status="accepted"] .plan-status { color: #1F6B3A; }
-.plan[data-status="declined"] .plan-status { color: #8A3B47; }
-.plan[data-status="declined"] .plan-title { text-decoration: line-through; opacity: .6; }
-.plan-actions { display: flex; gap: 8px; align-items: center; }
 .plan-empty { padding: 14px 0; color: var(--muted); list-style: none; }
-
-.plan-form { border-top: 2px solid var(--ink-base); margin-top: 8px; }
-.plan-form .row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
-.plan-form .btn { margin-top: 6px; }
 
 .history { list-style: none; margin: 0; padding: 0; }
 .h-day { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -534,7 +506,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 @media (max-width: 440px) {
   .brand { display: none; }
   .gate-card { padding: 40px 22px 28px; }
-  .plan-form .row { grid-template-columns: 1fr; gap: 0; }
   .h-pair { grid-template-columns: 1fr; }
 }
 

@@ -46,9 +46,12 @@ window.SHARED_CONFIG = {
   //  status  → 'building' (Đang build) or 'idea' (Mới là ý tưởng): listed but not clickable.
   //  hiddenUntilOpen → not listed at all until opensAt (instead of a locked row with a countdown),
   //                    except for EARLY_ACCESS_SIDES.
+  //  badge   → 'plans': a red dot with a number next to the title.
   //  done    → a finished game: faded row with this text as a small stamp, still tappable.
   THINGS: [
     { path: 'hai-nua/', title: 'Hai nửa', text: 'Nhật ký tâm trạng của hai đứa mình, mỗi ngày một quẻ.' },
+    { path: 'hen-nhau/', title: 'Hẹn nhau', text: 'Rủ nhau làm một việc, rồi chờ người kia gật đầu.',
+      badge: 'plans' },                         // red dot: invitations waiting for this side's answer (shared/hen.js)
     // Countdown for the heart (not a page of its own): disappears at launch, when the heart card appears above.
     { path: 'nho/', title: 'Anh nhớ em', opensAt: NHO_OPENS_AT, hideWhenOpen: true,
       teaser: { title: 'Tính năng mới sắp được ra mắt', countdown: 'Còn {time} nữa nhé' } },

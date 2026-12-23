@@ -73,6 +73,7 @@
   <script src="shared/config.js"></script>
   <script src="shared/mock.js"></script>
   <script src="shared/auth.js"></script>
+  <script src="shared/hen.js"></script>
   <script src="shared/nho.js"></script>
   <script src="shared/venha.js"></script>
   <script>
@@ -126,6 +127,22 @@
 
     const STATUS = { building: 'Đang build', idea: 'Mới là ý tưởng' };
     let homeTimer = null;
+    let badgeTimer = null;
+
+    /* The red dot on "Hẹn nhau": invitations this side has not answered yet. */
+    function badgeHTML(t) {
+      const n = t.badge === 'plans' ? window.Hen.count() : 0;
+      return n ? `<span class="thing-badge" role="img" aria-label="${n} lời rủ đang chờ trả lời">${n > 99 ? '99+' : n}</span>` : '';
+    }
+
+    async function refreshBadge() {
+      if (document.hidden || $('[data-screen="home"]').hidden || !A.hasSession()) return;
+      const before = window.Hen.count();
+      const side = A.ls.get('side');
+      const r = await A.call('state');
+      if (!r.ok || side !== A.ls.get('side')) return;   // offline: keep the last known number
+      if (window.Hen.remember(r.state.plans) !== before) renderThings();
+    }
 
     function renderThings() {
       const early = A.early();
@@ -156,7 +173,7 @@
         }
         return `
           <li${t.done ? ' class="thing-done"' : ''}><a href="${esc(new URL(t.path, A.ROOT).pathname)}">
-            <span class="thing-title">${esc(t.title)}</span>
+            <span class="thing-title">${esc(t.title)}${badgeHTML(t)}</span>
             <span class="thing-text">${esc(t.text)}</span>
             ${t.done ? `<span class="thing-stamp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v4H3zM12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg>${esc(t.done)}</span>` : ''}
           </a></li>`;
@@ -192,6 +209,9 @@
       clearInterval(homeTimer);
       homeTimer = setInterval(tickThings, 1000);
       show('home');
+      refreshBadge();
+      clearInterval(badgeTimer);
+      badgeTimer = setInterval(refreshBadge, 60 * 1000);
     }
 
     async function submitEmail(e) {
@@ -255,6 +275,12 @@
       A.ls.del('token');
       A.ss.del('confirmed');
       showEmail('Đã đăng xuất trên thiết bị này. Email vẫn được giữ lại để lần sau đăng nhập nhanh hơn.');
+    });
+
+    document.addEventListener('visibilitychange', refreshBadge);
+    // Back from Hẹn nhau with the browser's back button: the page may come from memory, so redraw it.
+    window.addEventListener('pageshow', e => {
+      if (e.persisted && !$('[data-screen="home"]').hidden) { renderThings(); refreshBadge(); }
     });
 
     $('#invite-title').textContent = C.INVITE_TITLE;
