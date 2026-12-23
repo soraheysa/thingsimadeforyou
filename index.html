@@ -129,10 +129,10 @@
     let homeTimer = null;
     let badgeTimer = null;
 
-    /* The red dot on "Hẹn nhau": invitations this side has not answered yet. */
+    /* The red dot on "Hẹn nhau": invitations this side has not seen yet. */
     function badgeHTML(t) {
       const n = t.badge === 'plans' ? window.Hen.count() : 0;
-      return n ? `<span class="thing-badge" role="img" aria-label="${n} lời rủ đang chờ trả lời">${n > 99 ? '99+' : n}</span>` : '';
+      return n ? `<span class="thing-badge" role="img" aria-label="${n} lời rủ mới">${n > 99 ? '99+' : n}</span>` : '';
     }
 
     async function refreshBadge() {

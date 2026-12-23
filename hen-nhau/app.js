@@ -70,7 +70,7 @@
 
   function render(s) {
     state = s;
-    Hen.remember(s.plans);
+    Hen.markSeen(s.plans);   // opening this page clears the red dot on the home page
     $('#btn-new').disabled = false;
     $('#plan-when-label').textContent = `Khi nào (giờ của ${you()})`;
     const plans = s.plans || [];

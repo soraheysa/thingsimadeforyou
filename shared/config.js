@@ -51,7 +51,7 @@ window.SHARED_CONFIG = {
   THINGS: [
     { path: 'hai-nua/', title: 'Hai nửa', text: 'Nhật ký tâm trạng của hai đứa mình, mỗi ngày một quẻ.' },
     { path: 'hen-nhau/', title: 'Hẹn nhau', text: 'Rủ nhau làm một việc, rồi chờ người kia gật đầu.',
-      badge: 'plans' },                         // red dot: invitations waiting for this side's answer (shared/hen.js)
+      badge: 'plans' },                         // red dot: new invitations not seen yet; opening the page clears it (shared/hen.js)
     // Countdown for the heart (not a page of its own): disappears at launch, when the heart card appears above.
     { path: 'nho/', title: 'Anh nhớ em', opensAt: NHO_OPENS_AT, hideWhenOpen: true,
       teaser: { title: 'Tính năng mới sắp được ra mắt', countdown: 'Còn {time} nữa nhé' } },
