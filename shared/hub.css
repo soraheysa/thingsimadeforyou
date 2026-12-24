@@ -130,6 +130,7 @@ input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb
   font-size: .78rem; font-weight: 700; line-height: 22px; text-align: center; vertical-align: 2px;
   font-variant-numeric: tabular-nums;
 }
+.thing-pending { display: block; color: var(--muted); font-size: .86rem; font-weight: 600; }
 .thing-text { display: block; color: var(--muted); font-size: .95rem; }
 .thing-locked { display: block; padding: 16px 4px; }
 .thing-locked .thing-title { color: var(--muted); }

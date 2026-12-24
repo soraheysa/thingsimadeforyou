@@ -18,6 +18,8 @@
   const write = (k, ids) => A.ls.set(key(k), JSON.stringify(ids));
 
   const count = () => { const seen = read('seen'); return read('waiting').filter(id => !seen.includes(id)).length; };
+  /** Every invitation still waiting for this side's answer, seen or not (the grey line). */
+  const pending = () => read('waiting').length;
   function remember(plans) {
     write('waiting', (plans || []).filter(needsMe).map(p => String(p.id)));
     return count();
@@ -28,5 +30,5 @@
     write('seen', read('waiting'));
   }
 
-  window.Hen = { isPast, needsMe, count, remember, markSeen };
+  window.Hen = { isPast, needsMe, count, pending, remember, markSeen };
 })();

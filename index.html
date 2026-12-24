@@ -135,13 +135,21 @@
       return n ? `<span class="thing-badge" role="img" aria-label="${n} lời rủ mới">${n > 99 ? '99+' : n}</span>` : '';
     }
 
+    /* The grey line under it: every invitation still waiting for an answer, seen or not. */
+    function pendingHTML(t) {
+      const n = t.badge === 'plans' ? window.Hen.pending() : 0;
+      return n ? `<span class="thing-pending">${n} lời rủ chờ trả lời</span>` : '';
+    }
+
     async function refreshBadge() {
       if (document.hidden || $('[data-screen="home"]').hidden || !A.hasSession()) return;
-      const before = window.Hen.count();
+      const shown = () => window.Hen.count() + '/' + window.Hen.pending();
+      const before = shown();
       const side = A.ls.get('side');
       const r = await A.call('state');
       if (!r.ok || side !== A.ls.get('side')) return;   // offline: keep the last known number
-      if (window.Hen.remember(r.state.plans) !== before) renderThings();
+      window.Hen.remember(r.state.plans);
+      if (shown() !== before) renderThings();
     }
 
     function renderThings() {
@@ -174,6 +182,7 @@
         return `
           <li${t.done ? ' class="thing-done"' : ''}><a href="${esc(new URL(t.path, A.ROOT).pathname)}">
             <span class="thing-title">${esc(t.title)}${badgeHTML(t)}</span>
+            ${pendingHTML(t)}
             <span class="thing-text">${esc(t.text)}</span>
             ${t.done ? `<span class="thing-stamp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v4H3zM12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg>${esc(t.done)}</span>` : ''}
           </a></li>`;
